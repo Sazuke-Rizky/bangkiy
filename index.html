@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock VIP Panel - Free Fire Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            /* Background tema dark gaming dengan semburat ungu */
+            background: radial-gradient(circle, #1a0026 0%, #08080a 100%);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Hubungkan gambar background FF di sini jika punya URL sendiri */
+        /* body::before {
+            content: "";
+            position: absolute;
+            width: 100%; height: 100%;
+            background: url('https://your-ff-wallpaper-url.com/bg.jpg') no-repeat center center/cover;
+            opacity: 0.2;
+            z-index: -1;
+        } */
+
+        .container {
+            background-color: rgba(24, 24, 32, 0.95);
+            padding: 30px;
+            border-radius: 18px;
+            /* Efek Glow Ungu D800FF ala Free Fire */
+            border: 2px solid #D800FF;
+            box-shadow: 0 0 30px rgba(216, 0, 255, 0.4);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 { 
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            margin-top: 10px; 
+            color: #ffffff; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px #D800FF;
+        }
+
+        /* Desain Box Logo Kamu */
+        .logo-container {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            border: 3px solid #D800FF;
+            box-shadow: 0 0 15px #D800FF;
+            overflow: hidden;
+            background-color: #121212;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Teks Instruksi Sesuai Request */
+        .instruksi { 
+            font-size: 14px; 
+            color: #e0e0e0; 
+            margin-bottom: 25px; 
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        /* Warna Tombol */
+        .btn-merah { 
+            background: linear-gradient(135deg, #ff3333 0%, #990000 100%); 
+            color: white; 
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+        }
+        .btn-merah:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn-hijau { 
+            background: linear-gradient(135deg, #00ff66 0%, #006622 100%); 
+            color: white; 
+            box-shadow: 0 4px 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .btn-abu { 
+            background-color: #3a3a44; 
+            color: #777788; 
+            cursor: not-allowed; 
+            border: 1px solid #22222a;
+        }
+
+        /* Desain Pop-up Dialog VIP */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 999; 
+            left: 0; top: 0; 
+            width: 100%; height: 100%; 
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(6px);
+        }
+        .modal-content {
+            background-color: #1c1c24;
+            margin: 50% auto; 
+            transform: translateY(-50%);
+            padding: 30px; 
+            border: 2px solid #D800FF;
+            border-radius: 16px;
+            width: 80%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(216, 0, 255, 0.6);
+            animation: muncul 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes muncul {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .close-btn {
+            background: linear-gradient(135deg, #D800FF 0%, #7a0099 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(216, 0, 255, 0.4);
+        }
+        .teks-pw {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            color: #00ff66;
+            font-weight: 900;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(0, 255, 102, 0.5);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px dashed #00ff66;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" onerror="this.src='https://via.placeholder.com/150/1a0026/ffffff?text=LOGO+JB'">
+        </div>
+
+        <h2>Locked Panel</h2>
+        
+        <p class="instruksi">subscribe dan join saluran untuk dapatkan password</p>
+
+        <button id="btn-subs" class="btn-merah" onclick="klikSubs()">1. Subscribe YouTube</button>
+        <button id="btn-wa" class="btn-merah" onclick="klikWa()">2. Join Saluran WA</button>
+
+        <button id="btn-pw" class="btn-abu" onclick="tampilkanPopUp()" disabled>Dapatkan Password</button>
+    </div>
+
+    <div id="dialog-pw" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-top: 0; font-family: 'Orbitron', sans-serif; color: white;">✓ MISSION PASSED</h3>
+            <p style="color: #ccc; margin-bottom: 5px; font-size: 14px;">Gunakan password ini di dalam aplikasi:</p>
+            <div class="teks-pw">password = aim gacor</div>
+            <button class="close-btn" onclick="tutupPopUp()">TUTUP</button>
+        </div>
+    </div>
+
+    <script>
+        // Masukkan link tujuan kamu di sini Bos
+        const LINK_YOUTUBE = "https://youtu.be/K7ehsTrtKNM?si=12Gu93LY1dW6hDHP"; 
+        const LINK_WA      = "https://www.whatsapp.com/channel/0029VbBT2XgEawdrfg4fjq01"; 
+
+        let statusSubs = false;
+        let statusWa = false;
+
+        function klikSubs() {
+            window.open(LINK_YOUTUBE, '_blank');
+            
+            let btn = document.getElementById("btn-subs");
+            btn.className = "btn-hijau";
+            btn.innerText = "✓ Subscribed";
+            
+            statusSubs = true;
+            cekBukaGembok();
+        }
+
+        function klikWa() {
+            window.open(LINK_WA, '_blank');
+            
+            let btn = document.getElementById("btn-wa");
+            btn.className = "btn-hijau";
+            btn.innerText = "✓ Joined Channel";
+            
+            statusWa = true;
+            cekBukaGembok();
+        }
+
+        function cekBukaGembok() {
+            if (statusSubs === true && statusWa === true) {
+                let btnPw = document.getElementById("btn-pw");
+                // Tombol berubah jadi warna ungu tema utama ketika kebuka
+                btnPw.style.background = "linear-gradient(135deg, #D800FF 0%, #7a0099 100%)";
+                btnPw.style.color = "white";
+                btnPw.style.boxShadow = "0 4px 12px rgba(216, 0, 255, 0.4)";
+                btnPw.style.cursor = "pointer";
+                btnPw.disabled = false;
+            }
+        }
+
+        function tampilkanPopUp() {
+            document.getElementById("dialog-pw").style.display = "block";
+        }
+
+        function tutupPopUp() {
+            document.getElementById("dialog-pw").style.display = "none";
+        }
+    </script>
+</body>
+</html>
