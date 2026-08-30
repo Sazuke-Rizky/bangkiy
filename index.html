@@ -21,21 +21,10 @@
             box-sizing: border-box;
         }
 
-        /* Hubungkan gambar background FF di sini jika punya URL sendiri */
-        /* body::before {
-            content: "";
-            position: absolute;
-            width: 100%; height: 100%;
-            background: url('https://your-ff-wallpaper-url.com/bg.jpg') no-repeat center center/cover;
-            opacity: 0.2;
-            z-index: -1;
-        } */
-
         .container {
             background-color: rgba(24, 24, 32, 0.95);
             padding: 30px;
             border-radius: 18px;
-            /* Efek Glow Ungu D800FF ala Free Fire */
             border: 2px solid #D800FF;
             box-shadow: 0 0 30px rgba(216, 0, 255, 0.4);
             text-align: center;
@@ -55,7 +44,6 @@
             text-shadow: 0 0 10px #D800FF;
         }
 
-        /* Desain Box Logo Kamu */
         .logo-container {
             width: 90px;
             height: 90px;
@@ -75,7 +63,6 @@
             object-fit: cover;
         }
 
-        /* Teks Instruksi Sesuai Request */
         .instruksi { 
             font-size: 14px; 
             color: #e0e0e0; 
@@ -101,23 +88,30 @@
             transition: all 0.3s ease;
         }
         
-        /* Warna Tombol */
+        /* Warna Tombol Normal */
         .btn-merah { 
             background: linear-gradient(135deg, #ff3333 0%, #990000 100%); 
             color: white; 
             box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
         }
-        .btn-merah:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(255, 0, 0, 0.5);
+        
+        /* Warna saat Proses Loading (Kuning/Orange) */
+        .btn-kuning {
+            background: linear-gradient(135deg, #ff9900 0%, #cc7a00 100%); 
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 153, 0, 0.3);
+            pointer-events: none; /* Biar gak bisa diklik double */
         }
 
+        /* Warna saat Sukses Selesai */
         .btn-hijau { 
             background: linear-gradient(135deg, #00ff66 0%, #006622 100%); 
             color: white; 
             box-shadow: 0 4px 10px rgba(0, 255, 0, 0.3);
+            pointer-events: none; /* Udah selesai, kunci tombolnya */
         }
 
+        /* Tombol Final (Dapatkan PW) - Disabled */
         .btn-abu { 
             background-color: #3a3a44; 
             color: #777788; 
@@ -125,7 +119,6 @@
             border: 1px solid #22222a;
         }
 
-        /* Desain Pop-up Dialog VIP */
         .modal {
             display: none; 
             position: fixed; 
@@ -172,6 +165,7 @@
             padding: 10px;
             border-radius: 6px;
             border: 1px dashed #00ff66;
+            word-wrap: break-word; /* Biar kalau PW panjang ga meluber */
         }
     </style>
 </head>
@@ -184,7 +178,7 @@
 
         <h2>Locked Panel</h2>
         
-        <p class="instruksi">subscribe dan join saluran untuk dapatkan password</p>
+        <p class="instruksi">Subscribe dan join saluran untuk dapatkan password</p>
 
         <button id="btn-subs" class="btn-merah" onclick="klikSubs()">1. Subscribe YouTube</button>
         <button id="btn-wa" class="btn-merah" onclick="klikWa()">2. Join Saluran WA</button>
@@ -196,45 +190,98 @@
         <div class="modal-content">
             <h3 style="margin-top: 0; font-family: 'Orbitron', sans-serif; color: white;">✓ MISSION PASSED</h3>
             <p style="color: #ccc; margin-bottom: 5px; font-size: 14px;">Gunakan password ini di dalam aplikasi:</p>
-            <div class="teks-pw">password = aim gacor</div>
+            
+            <!-- Tempat Password akan dimunculkan -->
+            <div id="teks-pw-hasil" class="teks-pw">Mengambil Data...</div>
+            
             <button class="close-btn" onclick="tutupPopUp()">TUTUP</button>
         </div>
     </div>
 
     <script>
-        // Masukkan link tujuan kamu di sini Bos
-        const LINK_YOUTUBE = "https://youtu.be/K7ehsTrtKNM?si=12Gu93LY1dW6hDHP"; 
+        // Masukkan link tujuan kamu di sini 
+        const LINK_YOUTUBE = "https://youtu.be/K7ehsTrtKNM?si=YCbw7Y2aUcPQ_oUI"; 
         const LINK_WA      = "https://www.whatsapp.com/channel/0029VbBT2XgEawdrfg4fjq01"; 
 
         let statusSubs = false;
         let statusWa = false;
+        
+        // Deteksi apakah sedang ngeklik Youtube/WA
+        let lagiNgecekYoutube = false;
+        let lagiNgecekWA = false;
+
+        // FUNGSI UNTUK MENGAMBIL PASSWORD DARI LINK URL (Base64)
+        function dapatkanPasswordDariLink() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const encodedData = urlParams.get('key'); // Mengambil data dari ?key=
+            
+            if (encodedData) {
+                try {
+                    return atob(encodedData); // Decode Base64 ke password asli
+                } catch (e) {
+                    return "LINK TIDAK VALID";
+                }
+            } else {
+                // Default kalau di link nggak ada "?key=..."
+                return "TIDAK ADA PASSWORD"; 
+            }
+        }
 
         function klikSubs() {
             window.open(LINK_YOUTUBE, '_blank');
             
             let btn = document.getElementById("btn-subs");
-            btn.className = "btn-hijau";
-            btn.innerText = "✓ Subscribed";
+            btn.className = "btn-kuning";
+            btn.innerText = "⏳ Mengecek...";
             
-            statusSubs = true;
-            cekBukaGembok();
+            lagiNgecekYoutube = true;
         }
 
         function klikWa() {
             window.open(LINK_WA, '_blank');
             
             let btn = document.getElementById("btn-wa");
-            btn.className = "btn-hijau";
-            btn.innerText = "✓ Joined Channel";
+            btn.className = "btn-kuning";
+            btn.innerText = "⏳ Mengecek...";
             
-            statusWa = true;
-            cekBukaGembok();
+            lagiNgecekWA = true;
         }
 
+        // DETEKSI KETIKA USER KEMBALI KE WEB
+        window.addEventListener("focus", function() {
+            // Jika user habis klik YT
+            if (lagiNgecekYoutube) {
+                setTimeout(function() {
+                    let btn = document.getElementById("btn-subs");
+                    btn.className = "btn-hijau";
+                    btn.innerText = "✓ Subscribed";
+                    
+                    statusSubs = true;
+                    cekBukaGembok();
+                }, 3500); // Nunggu 3.5 Detik
+                
+                lagiNgecekYoutube = false; // Reset
+            }
+
+            // Jika user habis klik WA
+            if (lagiNgecekWA) {
+                setTimeout(function() {
+                    let btn = document.getElementById("btn-wa");
+                    btn.className = "btn-hijau";
+                    btn.innerText = "✓ Joined Channel";
+                    
+                    statusWa = true;
+                    cekBukaGembok();
+                }, 3500); // Nunggu 3.5 Detik
+                
+                lagiNgecekWA = false; // Reset
+            }
+        });
+
+        // CEK APAKAH DUA-DUANYA SUDAH SELESAI
         function cekBukaGembok() {
             if (statusSubs === true && statusWa === true) {
                 let btnPw = document.getElementById("btn-pw");
-                // Tombol berubah jadi warna ungu tema utama ketika kebuka
                 btnPw.style.background = "linear-gradient(135deg, #D800FF 0%, #7a0099 100%)";
                 btnPw.style.color = "white";
                 btnPw.style.boxShadow = "0 4px 12px rgba(216, 0, 255, 0.4)";
@@ -245,6 +292,10 @@
 
         function tampilkanPopUp() {
             document.getElementById("dialog-pw").style.display = "block";
+            
+            // Tampilkan password dinamis yang diambil dari link URL (setelah di-decode)
+            let passwordAsli = dapatkanPasswordDariLink();
+            document.getElementById("teks-pw-hasil").innerText = passwordAsli;
         }
 
         function tutupPopUp() {
